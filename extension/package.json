@@ -1,0 +1,49 @@
+{
+  "name": "tomd-sandbox",
+  "displayName": "To-md (Deep Agent Sandbox)",
+  "description": "Convert PDFs to Markdown and modify Markdown with a deep agent running in a throwaway Docker sandbox.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      { "command": "tomd.convert", "title": "To-md" },
+      { "command": "tomd.modify", "title": "Modify-md" }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "command": "tomd.convert", "when": "resourceExtname == .pdf", "group": "navigation@99" },
+        { "command": "tomd.modify", "when": "resourceExtname == .md", "group": "navigation@99" }
+      ],
+      "editor/title/context": [
+        { "command": "tomd.modify", "when": "resourceExtname == .md", "group": "navigation@99" }
+      ],
+      "commandPalette": [
+        { "command": "tomd.convert", "when": "false" },
+        { "command": "tomd.modify", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "To-md",
+      "properties": {
+        "tomd.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "URL of the To-md sandbox server."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.4.0"
+  }
+}

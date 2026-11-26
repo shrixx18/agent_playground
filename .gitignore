@@ -1,0 +1,11 @@
+.git
+.venv
+DockerKuberntesMasterclassTypedNotes dec.pdf
+GIT_MTech Interns_IT Business Analysis_LG_JD.pdf
+Crypto.pdf
+.env
+# build artefacts
+node_modules/
+extension/out/
+__pycache__/
+*.vsix
